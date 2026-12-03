@@ -47,23 +47,23 @@ export const about = {
   cards: [
     {
       title: "Background",
-      text: "[Your developer journey: how you started, what you studied, what got you into building for the web.]",
+      text: "I'm currently studying Information Technology and exploring my path as a Full Stack Developer. I started with the basics of programming and gradually became more interested in how websites and applications work behind the scenes. Along the way, I've enjoyed building projects, trying new technologies, and learning through hands-on experience. I'm still growing as a developer, and I enjoy every opportunity to learn something new.",
     },
     {
       title: "Philosophy",
-      text: "[How you approach development: e.g. clean structure, readable code, and interfaces that stay simple.]",
+      text: "I believe that good development is not just about making things work, but also about making them simple, useful, and easy to understand. I enjoy writing clean code, exploring better ways to solve problems, and creating interfaces that feel natural to use. For me, there's always something new to learn and room to improve.",
     },
     {
       title: "Interests",
-      text: "[Technical interests: areas you enjoy or want to go deeper in.]",
+      text: "I enjoy exploring different areas of web development, especially building full stack applications and working with databases. I'm also interested in cloud technologies, software architecture, and AI-powered tools. I like experimenting with new technologies and finding ways to make development more efficient and enjoyable.",
     },
     {
       title: "Goals",
-      text: "[Professional goals: the role, team, or kind of work you're aiming for next.]",
+      text: "I'm looking forward to growing as a developer, gaining real-world experience, and working with people who share the same passion for technology. I want to continue improving my skills, take on new challenges, and build applications that can make everyday tasks a little easier for others.",
     },
   ],
   highlight: {
-    text: "[A sentence about the value you bring to a team or project.]",
+    text: "I bring curiosity, patience, and a genuine willingness to learn. I enjoy solving problems, exploring new ideas, and turning concepts into working applications. I'm always open to new challenges and excited to grow alongside people who love building meaningful things.",
     status: "[Availability status]",
   },
 };

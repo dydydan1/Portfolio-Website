@@ -676,8 +676,8 @@ main,
 
 .about__card {
   display: grid;
-  align-content: space-between;
-  gap: 40px;
+  align-content: start;
+  gap: 16px;
   min-height: 210px;
   padding: 24px;
 }
