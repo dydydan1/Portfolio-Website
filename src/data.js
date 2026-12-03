@@ -4,11 +4,11 @@
 const assetBase = import.meta.env.BASE_URL;
 
 export const personal = {
-  name: "[Your Name]",
-  shortName: "[Name]", // used for the logo and the large footer wordmark
+  name: "Dy ann Razonado",
+  shortName: "Dy ann", // used for the logo and the large footer wordmark
   role: "Full Stack Developer",
-  location: "[Your City, Country]",
-  email: "you@example.com", // PLACEHOLDER
+  location: "Las Piñas City, Philippines", // used in the footer
+  email: "dyann.razonado.5@gmail.com", // PLACEHOLDER
   portrait: `${assetBase}profile-dark.png`, // transparent cutout, sits on the hero card
   portraitAlt: "Portrait of [Your Name]",
   footerBlurb:
@@ -36,14 +36,12 @@ export const hero = {
   availability: {
     label: "Availability",
     title: "[Open to opportunities]",
-    text: "[Short note on what you're open to, e.g. internships or freelance work.]",
+    text: "I'm an aspiring Full Stack Developer who enjoys building modern web applications, exploring new technologies, and turning ideas into practical digital solutions.",
   },
 };
 
 export const about = {
   heading: "Code built around clarity and purpose",
-  intro:
-    "[Personal introduction placeholder. Two or three sentences on who you are and what you build.]",
   cards: [
     {
       title: "Background",
@@ -167,9 +165,9 @@ export const contact = {
   heading: "Let's build something together",
   intro: "Have a project, role, or idea in mind? Share a few details and I'll get back to you.",
   card: {
-    status: "[Available for new projects]",
-    text: "[Short invitation message, e.g. I'm open to internships, freelance work, and collaborations.]",
-    responseTime: "[Within 24 hours]",
+    status: "Open to internships and new opportunities",
+    text: "I'm always happy to connect, learn from others, and explore opportunities to grow as a developer. Let's build something meaningful together.",
+    responseTime: "Within 24 hours",
   },
   projectTypes: ["Website", "Web application", "Job opportunity", "Collaboration", "Other"],
 };
