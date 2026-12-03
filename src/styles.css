@@ -553,7 +553,7 @@ main,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center bottom;
   border-radius: inherit;
 }
 
@@ -676,8 +676,8 @@ main,
 
 .about__card {
   display: grid;
-  align-content: space-between;
-  gap: 40px;
+  align-content: start;
+  gap: 16px;
   min-height: 210px;
   padding: 24px;
 }
@@ -715,34 +715,19 @@ main,
 .about__highlight {
   grid-column: 3;
   grid-row: 1 / span 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 28px;
+  position: relative;
+  min-height: 320px;
+  margin: 0;
+  overflow: hidden;
 }
 
-.about__highlight p {
-  font-size: 18px;
-  line-height: 28px;
-  color: #e6e7ea;
-}
-
-.about__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  align-self: flex-start;
-  padding: 10px 14px;
-  border: 1px solid var(--dark-line);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  font-weight: 500;
-  transition: background-color 0.25s var(--ease);
-}
-
-.about__status:hover {
-  background: rgba(255, 255, 255, 0.12);
+.about__highlight img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%; /* keeps face, medal and award in frame */
 }
 
 /* ==========================================================================
@@ -1217,6 +1202,8 @@ main,
   .about__highlight {
     grid-column: 1 / -1;
     grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
   }
 
   .skills__grid {

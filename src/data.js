@@ -9,8 +9,8 @@ export const personal = {
   role: "Full Stack Developer",
   location: "[Your City, Country]",
   email: "you@example.com", // PLACEHOLDER
-  portrait: `${assetBase}placeholders/portrait.svg`, // replace with your photo, e.g. `${assetBase}profile.jpg`
-  portraitAlt: "Portrait placeholder",
+  portrait: `${assetBase}profile-dark.png`, // transparent cutout, sits on the hero card
+  portraitAlt: "Portrait of [Your Name]",
   footerBlurb:
     "[Short line about you, e.g. Building modern, functional, and user-focused web applications.]",
 };
@@ -47,25 +47,23 @@ export const about = {
   cards: [
     {
       title: "Background",
-      text: "[Your developer journey: how you started, what you studied, what got you into building for the web.]",
+      text: "I'm currently studying Information Technology and exploring my path as a Full Stack Developer. I started with the basics of programming and gradually became more interested in how websites and applications work behind the scenes. Along the way, I've enjoyed building projects, trying new technologies, and learning through hands-on experience. I'm still growing as a developer, and I enjoy every opportunity to learn something new.",
     },
     {
       title: "Philosophy",
-      text: "[How you approach development: e.g. clean structure, readable code, and interfaces that stay simple.]",
+      text: "I believe that good development is not just about making things work, but also about making them simple, useful, and easy to understand. I enjoy writing clean code, exploring better ways to solve problems, and creating interfaces that feel natural to use. For me, there's always something new to learn and room to improve.",
     },
     {
       title: "Interests",
-      text: "[Technical interests: areas you enjoy or want to go deeper in.]",
+      text: "I enjoy exploring different areas of web development, especially building full stack applications and working with databases. I'm also interested in cloud technologies, software architecture, and AI-powered tools. I like experimenting with new technologies and finding ways to make development more efficient and enjoyable.",
     },
     {
       title: "Goals",
-      text: "[Professional goals: the role, team, or kind of work you're aiming for next.]",
+      text: "I'm looking forward to growing as a developer, gaining real-world experience, and working with people who share the same passion for technology. I want to continue improving my skills, take on new challenges, and build applications that can make everyday tasks a little easier for others.",
     },
   ],
-  highlight: {
-    text: "[A sentence about the value you bring to a team or project.]",
-    status: "[Availability status]",
-  },
+  photo: `${assetBase}about-photo.jpg`,
+  photoAlt: "Me at my senior high school graduation, holding my Academic Excellence Award with honors",
 };
 
 // `icon` keys map to src/techIcons.js, plus "aws" and "chatgpt" glyphs in Icons.jsx.
@@ -111,48 +109,50 @@ export const skillGroups = [
   },
 ];
 
-// PLACEHOLDER projects. Replace title, description, stack, image and URLs.
-// Leave githubUrl or liveUrl as "" to hide that link.
+// Leave githubUrl or liveUrl as "" to hide that link, and stack as [] to hide the tags.
 export const projects = [
   {
-    id: "project-one",
-    title: "[Project One]",
-    description: "[Short description of what the project does and who it's for.]",
-    stack: ["React", "Node.js", "MySQL"],
-    image: `${assetBase}placeholders/project-1.svg`,
-    imageAlt: "Project One preview placeholder",
-    githubUrl: "#",
-    liveUrl: "#",
+    id: "gymhub",
+    title: "Gymhub",
+    description:
+      "Memberships, trainer schedules, and payments in one admin. Built as my capstone, and it now runs a real gym under the name ASG Strength.",
+    stack: [], // TODO: add the technologies used
+    image: `${assetBase}work/gymhub.jpg`,
+    imageAlt: "ASG Strength homepage with the headline “Transform Your Body, Transform Your Life”.",
+    githubUrl: "https://github.com/dydydan1/Gymhub",
+    liveUrl: "https://asgstrength.online/",
   },
   {
-    id: "project-two",
-    title: "[Project Two]",
-    description: "[Short description of what the project does and who it's for.]",
-    stack: ["JavaScript", "Express", "Bootstrap"],
-    image: `${assetBase}placeholders/project-2.svg`,
-    imageAlt: "Project Two preview placeholder",
-    githubUrl: "#",
-    liveUrl: "#",
+    id: "crumbcoded",
+    title: "CrumbCoded",
+    description:
+      "Buyers attach a personal note to an order. The shop prints it as a QR code on the box, and whoever opens the cake scans it to read the message.",
+    stack: [], // TODO: add the technologies used
+    image: `${assetBase}work/crumbcoded.jpg`,
+    imageAlt: "CrumbCoded sign-in screen for its QR message studio.",
+    githubUrl: "https://github.com/dydydan1/CakeSurprise",
+    liveUrl: "https://crumbcoded.onrender.com/login",
   },
   {
-    id: "project-three",
-    title: "[Project Three]",
-    description: "[Short description of what the project does and who it's for.]",
-    stack: ["React", "Tailwind CSS", "AWS"],
-    image: `${assetBase}placeholders/project-3.svg`,
-    imageAlt: "Project Three preview placeholder",
-    githubUrl: "#",
-    liveUrl: "#",
+    id: "tasksy",
+    title: "Tasksy",
+    description:
+      "A to-do list with accounts, so tasks survive a refresh. Create, edit, tick off, and clear them from one screen, with a database holding the list.",
+    stack: ["React"],
+    image: `${assetBase}work/tasksy.jpg`,
+    imageAlt: "Tasksy landing page with the headline “Keep your tasks organized and simple.”",
+    githubUrl: "https://github.com/dydydan1/CRUD_REACT",
+    liveUrl: "https://crud-react-vert-eight.vercel.app/",
   },
   {
-    id: "project-four",
-    title: "[Project Four]",
-    description: "[Short description of what the project does and who it's for.]",
-    stack: ["Java", "MySQL"],
-    image: `${assetBase}placeholders/project-4.svg`,
-    imageAlt: "Project Four preview placeholder",
-    githubUrl: "#",
-    liveUrl: "#",
+    id: "tabina-beach-resort",
+    title: "Tabina Beach Resort",
+    description: "[Short description of the Tabina Beach Resort project.]",
+    stack: [], // TODO: add the technologies used
+    image: `${assetBase}placeholders/project-1.svg`, // TODO: add a screenshot to public/work/
+    imageAlt: "Tabina Beach Resort preview placeholder",
+    githubUrl: "https://github.com/dydydan1/Tabina_Beach_Resort",
+    liveUrl: "", // no live site yet
   },
 ];
 
