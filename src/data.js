@@ -161,11 +161,12 @@ export const projects = [
   },
 ];
 
-// PLACEHOLDER URLs. Set a url to "" to hide that link.
+// Set a url to "" to hide that link.
 export const socials = [
-  { label: "GitHub", url: "https://github.com/your-username" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/your-profile" },
-  { label: "X", url: "https://x.com/your-handle" },
+  { label: "GitHub", url: "https://github.com/dydydan1" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/razonado-dy-ann-4a7011352/" },
+  { label: "Instagram", url: "https://www.instagram.com/dyann.ginoo/" },
+  { label: "Facebook", url: "https://www.facebook.com/dyann.razonado.5" },
 ];
 
 export const contact = {
