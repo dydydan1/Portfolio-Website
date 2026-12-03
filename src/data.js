@@ -35,7 +35,7 @@ export const hero = {
   ],
   availability: {
     label: "Availability",
-    title: "[Open to opportunities]",
+    title: "Open to opportunities",
     text: "I'm an aspiring Full Stack Developer who enjoys building modern web applications, exploring new technologies, and turning ideas into practical digital solutions.",
   },
 };
