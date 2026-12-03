@@ -70,7 +70,9 @@ export const skillGroups = [
     title: "Frontend Development",
     items: [
       { name: "React.js", icon: "react" },
+      { name: "Next.js", icon: "nextjs" },
       { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
       { name: "HTML", icon: "html" },
       { name: "CSS", icon: "css" },
       { name: "Tailwind CSS", icon: "tailwind" },
@@ -83,6 +85,9 @@ export const skillGroups = [
       { name: "Node.js", icon: "node" },
       { name: "Express.js", icon: "express" },
       { name: "Java", icon: "java" },
+      { name: "Python", icon: "python" },
+      { name: "C#", icon: "csharp" },
+      { name: "C++", icon: "cpp" },
     ],
   },
   {
@@ -93,6 +98,8 @@ export const skillGroups = [
     title: "Cloud and Development Tools",
     items: [
       { name: "AWS", icon: "aws" },
+      { name: "Vercel", icon: "vercel" },
+      { name: "Docker", icon: "docker" },
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
       { name: "Postman", icon: "postman" },
