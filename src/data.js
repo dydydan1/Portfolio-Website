@@ -9,8 +9,8 @@ export const personal = {
   role: "Full Stack Developer",
   location: "[Your City, Country]",
   email: "you@example.com", // PLACEHOLDER
-  portrait: `${assetBase}placeholders/portrait.svg`, // replace with your photo, e.g. `${assetBase}profile.jpg`
-  portraitAlt: "Portrait placeholder",
+  portrait: `${assetBase}profile-dark.png`, // transparent cutout, sits on the hero card
+  portraitAlt: "Portrait of [Your Name]",
   footerBlurb:
     "[Short line about you, e.g. Building modern, functional, and user-focused web applications.]",
 };
@@ -111,48 +111,50 @@ export const skillGroups = [
   },
 ];
 
-// PLACEHOLDER projects. Replace title, description, stack, image and URLs.
-// Leave githubUrl or liveUrl as "" to hide that link.
+// Leave githubUrl or liveUrl as "" to hide that link, and stack as [] to hide the tags.
 export const projects = [
   {
-    id: "project-one",
-    title: "[Project One]",
-    description: "[Short description of what the project does and who it's for.]",
-    stack: ["React", "Node.js", "MySQL"],
-    image: `${assetBase}placeholders/project-1.svg`,
-    imageAlt: "Project One preview placeholder",
-    githubUrl: "#",
-    liveUrl: "#",
+    id: "gymhub",
+    title: "Gymhub",
+    description:
+      "Memberships, trainer schedules, and payments in one admin. Built as my capstone, and it now runs a real gym under the name ASG Strength.",
+    stack: [], // TODO: add the technologies used
+    image: `${assetBase}work/gymhub.jpg`,
+    imageAlt: "ASG Strength homepage with the headline “Transform Your Body, Transform Your Life”.",
+    githubUrl: "https://github.com/dydydan1/Gymhub",
+    liveUrl: "https://asgstrength.online/",
   },
   {
-    id: "project-two",
-    title: "[Project Two]",
-    description: "[Short description of what the project does and who it's for.]",
-    stack: ["JavaScript", "Express", "Bootstrap"],
-    image: `${assetBase}placeholders/project-2.svg`,
-    imageAlt: "Project Two preview placeholder",
-    githubUrl: "#",
-    liveUrl: "#",
+    id: "crumbcoded",
+    title: "CrumbCoded",
+    description:
+      "Buyers attach a personal note to an order. The shop prints it as a QR code on the box, and whoever opens the cake scans it to read the message.",
+    stack: [], // TODO: add the technologies used
+    image: `${assetBase}work/crumbcoded.jpg`,
+    imageAlt: "CrumbCoded sign-in screen for its QR message studio.",
+    githubUrl: "https://github.com/dydydan1/CakeSurprise",
+    liveUrl: "https://crumbcoded.onrender.com/login",
   },
   {
-    id: "project-three",
-    title: "[Project Three]",
-    description: "[Short description of what the project does and who it's for.]",
-    stack: ["React", "Tailwind CSS", "AWS"],
-    image: `${assetBase}placeholders/project-3.svg`,
-    imageAlt: "Project Three preview placeholder",
-    githubUrl: "#",
-    liveUrl: "#",
+    id: "tasksy",
+    title: "Tasksy",
+    description:
+      "A to-do list with accounts, so tasks survive a refresh. Create, edit, tick off, and clear them from one screen, with a database holding the list.",
+    stack: ["React"],
+    image: `${assetBase}work/tasksy.jpg`,
+    imageAlt: "Tasksy landing page with the headline “Keep your tasks organized and simple.”",
+    githubUrl: "https://github.com/dydydan1/CRUD_REACT",
+    liveUrl: "https://crud-react-vert-eight.vercel.app/",
   },
   {
-    id: "project-four",
-    title: "[Project Four]",
-    description: "[Short description of what the project does and who it's for.]",
-    stack: ["Java", "MySQL"],
-    image: `${assetBase}placeholders/project-4.svg`,
-    imageAlt: "Project Four preview placeholder",
-    githubUrl: "#",
-    liveUrl: "#",
+    id: "tabina-beach-resort",
+    title: "Tabina Beach Resort",
+    description: "[Short description of the Tabina Beach Resort project.]",
+    stack: [], // TODO: add the technologies used
+    image: `${assetBase}placeholders/project-1.svg`, // TODO: add a screenshot to public/work/
+    imageAlt: "Tabina Beach Resort preview placeholder",
+    githubUrl: "https://github.com/dydydan1/Tabina_Beach_Resort",
+    liveUrl: "", // no live site yet
   },
 ];
 

@@ -31,11 +31,13 @@ export default function ProjectCard({ project, delay = 0 }) {
           </span>
         </div>
         <p className="project__desc">{description}</p>
-        <ul className="project__stack" aria-label="Technology stack">
-          {stack.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
+        {stack.length > 0 && (
+          <ul className="project__stack" aria-label="Technology stack">
+            {stack.map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
+        )}
         <div className="project__links">
           {githubUrl && (
             <a href={githubUrl} target="_blank" rel="noreferrer" onClick={ignorePlaceholder}>

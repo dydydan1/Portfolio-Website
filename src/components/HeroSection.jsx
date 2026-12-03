@@ -41,8 +41,8 @@ export default function HeroSection() {
           <img
             src={personal.portrait}
             alt={personal.portraitAlt}
-            width="800"
-            height="1000"
+            width="886"
+            height="811"
             fetchPriority="high"
           />
           <a className="availability" href="#contact">
