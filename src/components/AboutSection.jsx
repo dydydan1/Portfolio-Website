@@ -1,6 +1,5 @@
 import { about } from "../data.js";
 import SectionHeading from "./SectionHeading.jsx";
-import { ArrowUpRight } from "./Icons.jsx";
 
 export default function AboutSection() {
   return (
@@ -21,14 +20,9 @@ export default function AboutSection() {
           </article>
         ))}
 
-        <article className="card card--dark about__highlight" data-reveal style={{ "--d": 120 }}>
-          <p>{about.highlight.text}</p>
-          <a className="about__status" href="#contact">
-            <span className="status-dot" aria-hidden="true" />
-            {about.highlight.status}
-            <ArrowUpRight size={14} />
-          </a>
-        </article>
+        <figure className="card about__highlight" data-reveal style={{ "--d": 120 }}>
+          <img src={about.photo} alt={about.photoAlt} width="960" height="1200" loading="lazy" decoding="async" />
+        </figure>
       </div>
     </section>
   );

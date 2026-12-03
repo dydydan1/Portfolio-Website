@@ -62,10 +62,8 @@ export const about = {
       text: "I'm looking forward to growing as a developer, gaining real-world experience, and working with people who share the same passion for technology. I want to continue improving my skills, take on new challenges, and build applications that can make everyday tasks a little easier for others.",
     },
   ],
-  highlight: {
-    text: "I bring curiosity, patience, and a genuine willingness to learn. I enjoy solving problems, exploring new ideas, and turning concepts into working applications. I'm always open to new challenges and excited to grow alongside people who love building meaningful things.",
-    status: "[Availability status]",
-  },
+  photo: `${assetBase}about-photo.jpg`,
+  photoAlt: "Me at my senior high school graduation, holding my Academic Excellence Award with honors",
 };
 
 // `icon` keys map to src/techIcons.js, plus "aws" and "chatgpt" glyphs in Icons.jsx.
