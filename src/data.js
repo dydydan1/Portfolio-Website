@@ -110,6 +110,7 @@ export const skillGroups = [
     items: [
       { name: "ChatGPT", icon: "chatgpt" },
       { name: "Claude", icon: "claude" },
+      { name: "Ollama", icon: "ollama" },
     ],
   },
 ];
