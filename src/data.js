@@ -112,7 +112,7 @@ export const skillGroups = [
   {
     title: "AI Development Tools",
     items: [
-      { name: "ChatGPT", icon: "chatgpt" },
+      { name: "Codex", icon: "chatgpt" },
       { name: "Claude", icon: "claude" },
       { name: "Ollama", icon: "ollama" },
     ],
