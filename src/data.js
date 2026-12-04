@@ -64,7 +64,7 @@ export const about = {
   photoAlt: "Me at my senior high school graduation, holding my Academic Excellence Award with honors",
 };
 
-// `icon` keys map to src/techIcons.js, plus "aws" and "chatgpt" glyphs in Icons.jsx.
+// `icon` keys map to src/techIcons.js, plus "aws" and "codex" glyphs in Icons.jsx.
 export const skillGroups = [
   {
     title: "Frontend Development",
@@ -112,7 +112,7 @@ export const skillGroups = [
   {
     title: "AI Development Tools",
     items: [
-      { name: "Codex", icon: "chatgpt" },
+      { name: "Codex", icon: "codex" },
       { name: "Claude", icon: "claude" },
       { name: "Ollama", icon: "ollama" },
     ],
