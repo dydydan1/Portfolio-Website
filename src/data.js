@@ -92,7 +92,11 @@ export const skillGroups = [
   },
   {
     title: "Database",
-    items: [{ name: "MySQL", icon: "mysql" }],
+    items: [
+      { name: "MySQL", icon: "mysql" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "PostgreSQL", icon: "postgresql" },
+    ],
   },
   {
     title: "Cloud and Development Tools",
