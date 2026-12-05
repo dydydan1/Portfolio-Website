@@ -11,6 +11,7 @@ export const personal = {
   email: "dyann.razonado.5@gmail.com", // PLACEHOLDER
   portrait: `${assetBase}profile-dark.png`, // transparent cutout, sits on the hero card
   portraitAlt: "Portrait of Dy ann",
+  resumeUrl: `${assetBase}resume.pdf`,
   footerBlurb:
     "Building thoughtful and user-friendly web experiences, one project at a time",
 };

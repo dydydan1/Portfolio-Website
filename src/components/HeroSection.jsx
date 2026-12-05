@@ -22,6 +22,10 @@ export default function HeroSection() {
             <a className="btn btn--light" href="#contact">
               Get in Touch
             </a>
+            <a className="btn btn--light" href={personal.resumeUrl} download="Razonado_CV.pdf">
+              Download CV
+              <ArrowUpRight size={16} />
+            </a>
           </div>
 
           <dl className="stats" data-reveal style={{ "--d": 240 }}>

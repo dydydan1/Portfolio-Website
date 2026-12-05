@@ -892,6 +892,12 @@ main,
    Contact
    ========================================================================== */
 
+.contact__cv {
+  display: flex;
+  width: fit-content;
+  margin: -32px 0 32px; /* sits under the heading text, above the form */
+}
+
 .contact__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
