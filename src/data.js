@@ -158,7 +158,7 @@ export const projects = [
     id: "tabina-beach-resort",
     title: "Tabina Beach Resort",
     description:
-      "A website for a natural spring resort. Visitors can explore the pools, facilities, cottages and rates, browse the gallery, and book a stay.",
+      "A personal project built for our family-owned resort, Tabina Spring Resort, to showcase its beautiful surroundings, facilities, cottages, and story through a modern and welcoming website.",
     stack: ["React", "Node.js", "Express"],
     image: `${assetBase}work/tabina.jpg`,
     imageAlt: "Tabina resort homepage with the headline “Escape to Nature. Refresh Your Soul.”",
