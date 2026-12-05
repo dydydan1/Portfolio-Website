@@ -131,6 +131,7 @@ export const projects = [
     imageAlt: "ASG Strength homepage with the headline “Transform Your Body, Transform Your Life”.",
     githubUrl: "https://github.com/dydydan1/Gymhub",
     liveUrl: "https://asgstrength.online/",
+    demoUrl: `${assetBase}gymhub-demo.mp4`,
   },
   {
     id: "crumbcoded",
