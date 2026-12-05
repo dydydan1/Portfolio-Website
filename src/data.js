@@ -27,11 +27,10 @@ export const hero = {
   titleMuted: "through code.",
   intro:
     "I'm a Full Stack Developer passionate about building modern, functional, and user-focused web applications.",
-  // PLACEHOLDER values: replace "00" with your real numbers.
   stats: [
-    { value: "00", suffix: "+", label: "Projects completed" },
-    { value: "00", suffix: "+", label: "Technologies" },
-    { value: "00", suffix: "yr", label: "Development experience" },
+    { value: "4", suffix: "", label: "Projects completed" },
+    { value: "26", suffix: "", label: "Technologies" }, // total items in skillGroups below; update when that list changes
+    { value: "1", suffix: "yr", label: "Development experience" },
   ],
   availability: {
     label: "Availability",
