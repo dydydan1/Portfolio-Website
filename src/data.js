@@ -12,7 +12,7 @@ export const personal = {
   portrait: `${assetBase}profile-dark.png`, // transparent cutout, sits on the hero card
   portraitAlt: "Portrait of [Your Name]",
   footerBlurb:
-    "[Short line about you, e.g. Building modern, functional, and user-focused web applications.]",
+    "Building thoughtful and user-friendly web experiences, one project at a time",
 };
 
 export const navItems = [
@@ -126,7 +126,7 @@ export const projects = [
     title: "Gymhub",
     description:
       "Memberships, trainer schedules, and payments in one admin. Built as my capstone, and it now runs a real gym under the name ASG Strength.",
-    stack: [], // TODO: add the technologies used
+    stack: ["React", "Node.js", "Express", "MySQL", "Socket.IO"],
     image: `${assetBase}work/gymhub.jpg`,
     imageAlt: "ASG Strength homepage with the headline “Transform Your Body, Transform Your Life”.",
     githubUrl: "https://github.com/dydydan1/Gymhub",
@@ -137,7 +137,7 @@ export const projects = [
     title: "CrumbCoded",
     description:
       "Buyers attach a personal note to an order. The shop prints it as a QR code on the box, and whoever opens the cake scans it to read the message.",
-    stack: [], // TODO: add the technologies used
+    stack: ["React", "Node.js", "Express", "MySQL"],
     image: `${assetBase}work/crumbcoded.jpg`,
     imageAlt: "CrumbCoded sign-in screen for its QR message studio.",
     githubUrl: "https://github.com/dydydan1/CakeSurprise",
@@ -148,7 +148,7 @@ export const projects = [
     title: "Tasksy",
     description:
       "A to-do list with accounts, so tasks survive a refresh. Create, edit, tick off, and clear them from one screen, with a database holding the list.",
-    stack: ["React"],
+    stack: ["React", "Node.js", "Express", "MongoDB"],
     image: `${assetBase}work/tasksy.jpg`,
     imageAlt: "Tasksy landing page with the headline “Keep your tasks organized and simple.”",
     githubUrl: "https://github.com/dydydan1/CRUD_REACT",
@@ -157,10 +157,11 @@ export const projects = [
   {
     id: "tabina-beach-resort",
     title: "Tabina Beach Resort",
-    description: "[Short description of the Tabina Beach Resort project.]",
-    stack: [], // TODO: add the technologies used
-    image: `${assetBase}placeholders/project-1.svg`, // TODO: add a screenshot to public/work/
-    imageAlt: "Tabina Beach Resort preview placeholder",
+    description:
+      "A website for a natural spring resort. Visitors can explore the pools, facilities, cottages and rates, browse the gallery, and book a stay.",
+    stack: ["React", "Node.js", "Express"],
+    image: `${assetBase}work/tabina.jpg`,
+    imageAlt: "Tabina resort homepage with the headline “Escape to Nature. Refresh Your Soul.”",
     githubUrl: "https://github.com/dydydan1/Tabina_Beach_Resort",
     liveUrl: "", // no live site yet
   },
