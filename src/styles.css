@@ -992,6 +992,19 @@ main,
   color: var(--ink-3);
 }
 
+.contact-form__note--sent {
+  color: #1f7a45;
+  font-weight: 500;
+}
+
+.contact-form__note--error {
+  color: #b42318;
+}
+
+.contact-form__note a {
+  text-decoration: underline;
+}
+
 .contact-card {
   display: flex;
   flex-direction: column;

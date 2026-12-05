@@ -4,6 +4,10 @@ import { contact, personal } from "../data.js";
 const emptyForm = { name: "", email: "", projectType: "", message: "" };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// FormSubmit forwards each post to personal.email. The first post sends an activation
+// email there; nothing is delivered until that link is clicked.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${personal.email}`;
+
 export function validate(values) {
   const errors = {};
   if (!values.name.trim()) errors.name = "Please enter your name.";
@@ -13,35 +17,72 @@ export function validate(values) {
   return errors;
 }
 
-// No backend exists, so a valid form opens the visitor's email app with the message filled in.
 function buildMailto(values) {
   const subject = `${values.projectType} enquiry from ${values.name.trim()}`;
   const body = `${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`;
   return `mailto:${personal.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+async function sendMessage(values, honey) {
+  const response = await fetch(FORM_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      name: values.name.trim(),
+      email: values.email.trim(),
+      subject: values.projectType,
+      message: values.message.trim(),
+      _subject: `Portfolio: ${values.projectType} enquiry from ${values.name.trim()}`,
+      _replyto: values.email.trim(),
+      _template: "table",
+      _captcha: "false",
+      _honey: honey,
+    }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
+}
+
+const notes = {
+  idle: "Your message goes straight to my inbox. I usually reply within 24 hours.",
+  sending: "Sending...",
+  sent: "Thanks! Your message has been sent. I'll get back to you soon.",
+};
+
 export default function ContactForm() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [failedMailto, setFailedMailto] = useState("");
 
   const update = (event) => {
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
     if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
+    if (status === "sent" || status === "error") setStatus("idle");
   };
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
     const found = validate(values);
     setErrors(found);
     const firstInvalid = Object.keys(found)[0];
     if (firstInvalid) {
-      event.currentTarget.elements[firstInvalid].focus();
+      form.elements[firstInvalid].focus();
       return;
     }
-    window.location.href = buildMailto(values);
-    setOpened(true);
+    setStatus("sending");
+    try {
+      await sendMessage(values, form.elements._honey.value);
+      setValues(emptyForm);
+      setStatus("sent");
+    } catch {
+      // Keep what they typed and offer the email-app route instead.
+      setFailedMailto(buildMailto(values));
+      setStatus("error");
+    }
   };
 
   const field = (name) => ({
@@ -93,13 +134,21 @@ export default function ContactForm() {
         {error("message")}
       </div>
 
-      <button type="submit" className="btn btn--dark btn--block">
-        Open in email app
+      {/* Spam trap: hidden from people, bots fill it in and FormSubmit drops the post. */}
+      <input type="text" name="_honey" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+      <button type="submit" className="btn btn--dark btn--block" disabled={status === "sending"}>
+        {status === "sending" ? "Sending..." : "Send message"}
       </button>
-      <p className="contact-form__note" role="status">
-        {opened
-          ? "Your email app should now be open with the message filled in. Press send there."
-          : "This opens your email app with your message filled in, ready to send."}
+      <p className={`contact-form__note contact-form__note--${status}`} role="status">
+        {status === "error" ? (
+          <>
+            Sorry, the message couldn't be sent. Please try again, or{" "}
+            <a href={failedMailto}>send it from your email app</a>.
+          </>
+        ) : (
+          notes[status]
+        )}
       </p>
     </form>
   );
