@@ -1,0 +1,3 @@
+# Some PDFs (like the ReportLab CV) are plain ASCII, so git would otherwise
+# treat them as text and rewrite line endings, which breaks the file.
+*.pdf binary
