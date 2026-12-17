@@ -30,7 +30,14 @@ export const hero = {
     "I'm a fourth-year IT student building modern, user-focused web applications with React, Node.js, and MySQL.",
   stats: [
     { value: "4", suffix: "", label: "Projects completed" },
-    { value: "26", suffix: "", label: "Technologies" }, // total items in skillGroups below; update when that list changes
+    {
+      // counts the skills listed in skillGroups below
+      get value() {
+        return skillGroups.flatMap((group) => group.items).length;
+      },
+      suffix: "",
+      label: "Technologies",
+    },
     { value: "1", suffix: "yr", label: "Development experience" },
   ],
   availability: {

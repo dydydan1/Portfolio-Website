@@ -1300,8 +1300,45 @@ main,
   }
 
   .hero__figure {
-    aspect-ratio: 4 / 4.6;
+    overflow: hidden;
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+
+  .hero__figure img {
+    position: static;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0;
+  }
+
+  /* Sits below the photo so it doesn't cover the face. */
+  .availability,
+  .availability:hover {
+    position: static;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    background: var(--dark);
+    box-shadow: none;
+    animation: none;
+  }
+
+  .project__links {
+    gap: 0 20px;
+    margin-top: 12px;
+    padding-top: 6px;
+  }
+
+  .footer__col ul {
+    gap: 0;
+  }
+
+  .project__links a,
+  .footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .section-heading--split {
