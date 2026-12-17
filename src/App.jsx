@@ -73,9 +73,9 @@ export default function App() {
       <Navbar active={active} />
       <main id="main">
         <HeroSection />
-        <AboutSection />
-        <SkillsSection />
         <ProjectsSection />
+        <SkillsSection />
+        <AboutSection />
         <ContactSection />
       </main>
       <Footer />

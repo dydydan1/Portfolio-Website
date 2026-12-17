@@ -18,16 +18,16 @@ export const personal = {
 
 export const navItems = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
 export const hero = {
-  titleStart: "Building digital experiences",
-  titleMuted: "through code.",
+  titleStart: "I'm Dy ann, a full stack developer.",
+  titleMuted: "I built the system that runs a real gym.",
   intro:
-    "I'm a Full Stack Developer passionate about building modern, functional, and user-focused web applications.",
+    "I'm a fourth-year IT student building modern, user-focused web applications with React, Node.js, and MySQL.",
   stats: [
     { value: "4", suffix: "", label: "Projects completed" },
     { value: "26", suffix: "", label: "Technologies" }, // total items in skillGroups below; update when that list changes
@@ -42,23 +42,17 @@ export const hero = {
 
 export const about = {
   heading: "Code built around clarity and purpose",
-  cards: [
+  text: "I'm a fourth-year Information Technology student who enjoys building full stack applications and working with databases. I believe good development is about making things simple, useful, and easy to understand, not just making them work. I'm looking for an internship or entry-level role where I can grow with a team.",
+  education: [
     {
-      title: "Background",
-      text: "I'm currently studying Information Technology and exploring my path as a Full Stack Developer. I started with the basics of programming and gradually became more interested in how websites and applications work behind the scenes. Along the way, I've enjoyed building projects, trying new technologies, and learning through hands-on experience. I'm still growing as a developer, and I enjoy every opportunity to learn something new.",
+      title: "BS in Information Technology",
+      place: "STI College Las Piñas",
+      date: "2023 – 2027 (expected)",
     },
-    {
-      title: "Philosophy",
-      text: "I believe that good development is not just about making things work, but also about making them simple, useful, and easy to understand. I enjoy writing clean code, exploring better ways to solve problems, and creating interfaces that feel natural to use. For me, there's always something new to learn and room to improve.",
-    },
-    {
-      title: "Interests",
-      text: "I enjoy exploring different areas of web development, especially building full stack applications and working with databases. I'm also interested in cloud technologies, software architecture, and AI-powered tools. I like experimenting with new technologies and finding ways to make development more efficient and enjoyable.",
-    },
-    {
-      title: "Goals",
-      text: "I'm looking forward to growing as a developer, gaining real-world experience, and working with people who share the same passion for technology. I want to continue improving my skills, take on new challenges, and build applications that can make everyday tasks a little easier for others.",
-    },
+  ],
+  certificates: [
+    { title: "Full-Stack Web Development Bootcamp (AI Integrated)", place: "Udemy", date: "2026" },
+    { title: "Java Fundamentals", place: "", date: "2024" },
   ],
   photo: `${assetBase}about-photo.jpg`,
   photoAlt: "Me at my senior high school graduation, holding my Academic Excellence Award with honors",
@@ -120,18 +114,34 @@ export const skillGroups = [
 ];
 
 // Leave githubUrl or liveUrl as "" to hide that link, and stack as [] to hide the tags.
+// The one project with `featured: true` gets the large card with its video and `points`.
 export const projects = [
   {
     id: "gymhub",
+    featured: true,
     title: "Gymhub",
-    description:
-      "Memberships, trainer schedules, and payments in one admin. Built as my capstone, and it now runs a real gym under the name ASG Strength.",
+    description: "A gym management system with memberships, trainer schedules, and payments in one admin.",
+    points: [
+      {
+        label: "The problem",
+        text: "A gym has members, trainer bookings, lockers, and payments to keep track of every day.",
+      },
+      {
+        label: "What I built",
+        text: "A full stack app with REST APIs for accounts, memberships, bookings, and payments, plus login with role-based access.",
+      },
+      {
+        label: "The result",
+        text: "It started as my capstone and now runs a real gym under the name ASG Strength.",
+      },
+    ],
     stack: ["React", "Node.js", "Express", "MySQL", "Socket.IO"],
     image: `${assetBase}work/gymhub.jpg`,
     imageAlt: "ASG Strength homepage with the headline “Transform Your Body, Transform Your Life”.",
     githubUrl: "https://github.com/dydydan1/Gymhub",
     liveUrl: "https://asgstrength.online/",
     demoUrl: `${assetBase}gymhub-demo.mp4`,
+    demoPoster: `${assetBase}work/gymhub-demo-poster.jpg`,
   },
   {
     id: "crumbcoded",
