@@ -23,6 +23,7 @@ function buildMailto(values) {
   return `mailto:${personal.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+// Returns "" when sent, or a short reason to show when it was not.
 async function sendMessage(values, honey) {
   const response = await fetch(FORM_ENDPOINT, {
     method: "POST",
@@ -38,14 +39,15 @@ async function sendMessage(values, honey) {
       _captcha: "false",
       _honey: honey,
     }),
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
+  }).catch(() => null); // offline, or a gateway error page without CORS headers
+  const data = (await response?.json().catch(() => null)) ?? {};
+  if (response?.ok && String(data.success) === "true") return "";
+  return data.message ? String(data.message).slice(0, 160) : "The email service isn't responding right now.";
 }
 
 const notes = {
   idle: "Your message goes straight to my inbox. I usually reply within 24 hours.",
-  sending: "Sending...",
+  sending: "Sending... This can take up to a minute, so please keep this page open.",
   sent: "Thanks! Your message has been sent. I'll get back to you soon.",
 };
 
@@ -53,7 +55,7 @@ export default function ContactForm() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
-  const [failedMailto, setFailedMailto] = useState("");
+  const [failure, setFailure] = useState({ reason: "", mailto: "" });
 
   const update = (event) => {
     const { name, value } = event.target;
@@ -74,14 +76,14 @@ export default function ContactForm() {
       return;
     }
     setStatus("sending");
-    try {
-      await sendMessage(values, form.elements._honey.value);
+    const reason = await sendMessage(values, form.elements._honey.value);
+    if (reason) {
+      // Keep what they typed and offer the email-app route instead.
+      setFailure({ reason, mailto: buildMailto(values) });
+      setStatus("error");
+    } else {
       setValues(emptyForm);
       setStatus("sent");
-    } catch {
-      // Keep what they typed and offer the email-app route instead.
-      setFailedMailto(buildMailto(values));
-      setStatus("error");
     }
   };
 
@@ -143,8 +145,8 @@ export default function ContactForm() {
       <p className={`contact-form__note contact-form__note--${status}`} role="status">
         {status === "error" ? (
           <>
-            Sorry, the message couldn't be sent. Please try again, or{" "}
-            <a href={failedMailto}>send it from your email app</a>.
+            Sorry, the message couldn't be sent. {failure.reason} Please try again, or{" "}
+            <a href={failure.mailto}>send it from your email app</a>.
           </>
         ) : (
           notes[status]
