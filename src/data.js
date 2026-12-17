@@ -9,7 +9,7 @@ export const personal = {
   role: "Full Stack Developer",
   location: "Las Piñas City, Philippines", // used in the footer
   email: "dyann.razonado.5@gmail.com", // PLACEHOLDER
-  portrait: `${assetBase}profile-dark.png`, // transparent cutout, sits on the hero card
+  portrait: `${assetBase}profile-dark.webp`, // transparent cutout, sits on the hero card
   portraitAlt: "Portrait of Dy ann",
   resumeUrl: `${assetBase}resume.pdf`,
   footerBlurb:
@@ -145,7 +145,7 @@ export const projects = [
     stack: ["React", "Node.js", "Express", "MySQL", "Socket.IO"],
     image: `${assetBase}work/gymhub.jpg`,
     imageAlt: "ASG Strength homepage with the headline “Transform Your Body, Transform Your Life”.",
-    githubUrl: "https://github.com/dydydan1/Gymhub",
+    githubUrl: "", // the repo is private, so the link would 404 for visitors
     liveUrl: "https://asgstrength.online/",
     demoUrl: `${assetBase}gymhub-demo.mp4`,
     demoPoster: `${assetBase}work/gymhub-demo-poster.jpg`,
