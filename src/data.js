@@ -184,11 +184,11 @@ export const projects = [
     liveUrl: "https://crud-react-vert-eight.vercel.app/",
   },
   {
-    id: "tabina-beach-resort",
-    title: "Tabina Beach Resort",
+    id: "tabina-spring-resort",
+    title: "Tabina Spring Resort",
     description:
       "A personal project built for our family-owned resort, Tabina Spring Resort, to showcase its beautiful surroundings, facilities, cottages, and story through a modern and welcoming website.",
-    stack: ["React", "Node.js", "Express"],
+    stack: ["React", "TypeScript", "Vite"],
     image: `${assetBase}work/tabina.jpg`,
     imageAlt: "Tabina resort homepage with the headline “Escape to Nature. Refresh Your Soul.”",
     githubUrl: "https://github.com/dydydan1/Tabina_Beach_Resort",
