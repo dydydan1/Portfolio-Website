@@ -10,7 +10,7 @@ export const personal = {
   location: "Las Piñas City, Philippines", // used in the footer
   email: "dyann.razonado.5@gmail.com", // PLACEHOLDER
   portrait: `${assetBase}profile-dark.webp`, // transparent cutout, sits on the hero card
-  portraitAlt: "Portrait of Dy ann",
+  portraitAlt: "Portrait of Dy ann Razonado, full stack developer",
   resumeUrl: `${assetBase}resume.pdf`,
   footerBlurb:
     "Building thoughtful and user-friendly web experiences, one project at a time",
