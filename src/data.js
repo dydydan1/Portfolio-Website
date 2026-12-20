@@ -157,8 +157,8 @@ export const projects = [
       "An ordering and rewards web app for a coffee shop. Customers order online and earn points, while the owner manages the menu, order queue, and sales from one dashboard.",
     stack: ["JavaScript", "Node.js", "Express", "MySQL"],
     image: `${assetBase}work/ctrl-brew.jpg`,
-    imageAlt: "CTRL BREW owner dashboard with sales cards, a side menu, and quick actions.",
-    githubUrl: "", // the repo is private, so the link would 404 for visitors
+    imageAlt: "CTRL BREW order page showing an order ready for pickup, with GCash and Maya payment buttons.",
+    githubUrl: "https://github.com/dydydan1/CTRL_BREW",
     liveUrl: "", // no live site yet
   },
   {
