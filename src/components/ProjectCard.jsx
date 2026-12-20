@@ -22,9 +22,11 @@ export default function ProjectCard({ project, delay = 0 }) {
       <div className="project__body">
         <div className="project__head">
           <h3>{title}</h3>
-          <span className="project__arrow" aria-hidden="true">
-            <ArrowUpRight size={18} />
-          </span>
+          {mainUrl && (
+            <span className="project__arrow" aria-hidden="true">
+              <ArrowUpRight size={18} />
+            </span>
+          )}
         </div>
         <p className="project__desc">{description}</p>
         {stack.length > 0 && (

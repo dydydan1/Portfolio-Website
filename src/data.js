@@ -29,7 +29,7 @@ export const hero = {
   intro:
     "I'm a fourth-year IT student building modern, user-focused web applications with React, Node.js, and MySQL.",
   stats: [
-    { value: "4", suffix: "", label: "Projects completed" },
+    { value: "5", suffix: "", label: "Projects completed" },
     {
       // counts the skills listed in skillGroups below
       get value() {
@@ -149,6 +149,17 @@ export const projects = [
     liveUrl: "https://asgstrength.online/",
     demoUrl: `${assetBase}gymhub-demo.mp4`,
     demoPoster: `${assetBase}work/gymhub-demo-poster.jpg`,
+  },
+  {
+    id: "ctrl-brew",
+    title: "CTRL BREW",
+    description:
+      "An ordering and rewards web app for a coffee shop. Customers order online and earn points, while the owner manages the menu, order queue, and sales from one dashboard.",
+    stack: ["JavaScript", "Node.js", "Express", "MySQL"],
+    image: `${assetBase}work/ctrl-brew.jpg`,
+    imageAlt: "CTRL BREW owner dashboard with sales cards, a side menu, and quick actions.",
+    githubUrl: "", // the repo is private, so the link would 404 for visitors
+    liveUrl: "", // no live site yet
   },
   {
     id: "crumbcoded",

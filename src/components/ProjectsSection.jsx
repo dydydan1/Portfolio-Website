@@ -20,7 +20,7 @@ export default function ProjectsSection() {
 
       <div className="projects__grid">
         {others.map((project, i) => (
-          <ProjectCard key={project.id} project={project} delay={i * 80} />
+          <ProjectCard key={project.id} project={project} delay={(i % 2) * 80} />
         ))}
       </div>
     </section>

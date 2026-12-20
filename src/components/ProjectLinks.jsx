@@ -7,6 +7,7 @@ export const ignorePlaceholder = (event) => {
 
 export default function ProjectLinks({ project }) {
   const { title, githubUrl, liveUrl, demoUrl } = project;
+  if (!githubUrl && !liveUrl && !demoUrl) return null;
 
   return (
     <div className="project__links">
