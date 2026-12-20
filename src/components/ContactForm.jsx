@@ -4,9 +4,8 @@ import { contact, personal } from "../data.js";
 const emptyForm = { name: "", email: "", projectType: "", message: "" };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// FormSubmit forwards each post to personal.email. The first post sends an activation
-// email there; nothing is delivered until that link is clicked.
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${personal.email}`;
+// Web3Forms emails each post to the inbox that contact.formAccessKey was made for.
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 
 export function validate(values) {
   const errors = {};
@@ -24,30 +23,29 @@ function buildMailto(values) {
 }
 
 // Returns "" when sent, or a short reason to show when it was not.
-async function sendMessage(values, honey) {
+async function sendMessage(values, isBot) {
   const response = await fetch(FORM_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
+      access_key: contact.formAccessKey,
+      from_name: "Portfolio contact",
+      subject: `Portfolio: ${values.projectType} enquiry from ${values.name.trim()}`,
       name: values.name.trim(),
-      email: values.email.trim(),
-      subject: values.projectType,
+      email: values.email.trim(), // also the reply-to address
       message: values.message.trim(),
-      _subject: `Portfolio: ${values.projectType} enquiry from ${values.name.trim()}`,
-      _replyto: values.email.trim(),
-      _template: "table",
-      _captcha: "false",
-      _honey: honey,
+      botcheck: isBot || undefined, // left out for people
     }),
   }).catch(() => null); // offline, or a gateway error page without CORS headers
   const data = (await response?.json().catch(() => null)) ?? {};
   if (response?.ok && String(data.success) === "true") return "";
-  return data.message ? String(data.message).slice(0, 160) : "The email service isn't responding right now.";
+  const reason = data.message ?? data.body?.message;
+  return reason ? String(reason).slice(0, 160) : "The email service isn't responding right now.";
 }
 
 const notes = {
   idle: "Your message goes straight to my inbox. I usually reply within 24 hours.",
-  sending: "Sending... This can take up to a minute, so please keep this page open.",
+  sending: "Sending... This can take a moment, so please keep this page open.",
   sent: "Thanks! Your message has been sent. I'll get back to you soon.",
 };
 
@@ -76,7 +74,7 @@ export default function ContactForm() {
       return;
     }
     setStatus("sending");
-    const reason = await sendMessage(values, form.elements._honey.value);
+    const reason = await sendMessage(values, form.elements.botcheck.checked);
     if (reason) {
       // Keep what they typed and offer the email-app route instead.
       setFailure({ reason, mailto: buildMailto(values) });
@@ -136,8 +134,8 @@ export default function ContactForm() {
         {error("message")}
       </div>
 
-      {/* Spam trap: hidden from people, bots fill it in and FormSubmit drops the post. */}
-      <input type="text" name="_honey" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      {/* Spam trap: hidden from people, bots tick it and Web3Forms drops the post. */}
+      <input type="checkbox" name="botcheck" className="sr-only" tabIndex={-1} aria-hidden="true" />
 
       <button type="submit" className="btn btn--dark btn--block" disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : "Send message"}

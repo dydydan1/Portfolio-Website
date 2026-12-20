@@ -30,7 +30,7 @@ Most of the text, links, skills, and projects are in [`src/data.js`](src/data.js
 
 ## Contact form
 
-The form sends messages to my email through [FormSubmit](https://formsubmit.co/), so the site needs no backend.
+The form sends messages to my email through [Web3Forms](https://web3forms.com/), so the site needs no backend.
 
 ## Deploy
 

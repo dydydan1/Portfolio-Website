@@ -205,6 +205,8 @@ export const socials = [
 ];
 
 export const contact = {
+  // Web3Forms access key. It is public by design and only sends to the inbox it was made for.
+  formAccessKey: "0aa88b89-4e92-461f-8cdc-3a5448080d62",
   heading: "Let's build something together",
   intro: "Have a project, role, or idea in mind? Share a few details and I'll get back to you.",
   card: {
