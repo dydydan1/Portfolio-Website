@@ -48,13 +48,16 @@ It runs on your PC with [Ollama](https://ollama.com) and is not on the live site
 1. Start Ollama and make sure the model is installed: `ollama pull qwen3:4b-instruct-2507-q4_K_M`.
 2. Run `npm run dev:ai`. The backend listens on http://localhost:8787/api/chat, on this PC only.
 3. Ask it something: `node scripts/ask-ai.mjs "Tell me about yourself."`
+4. Check its accuracy: `node scripts/check-ai.mjs` asks about 30 questions and prints pass or fail
+   with every answer. Read the answers too: word checks cannot catch every made-up detail.
 
 To change the model, port, or limits, copy `.env.example` to `.env` and edit it. Run the
 backend tests with `npm test`.
 
 To give the assistant more to say about a project, add `assistantNotes` to it in
 `src/data.js`, for example `assistantNotes: ["I led the database design."]`. Only write
-facts: the assistant repeats them to visitors.
+facts: the assistant repeats them to visitors. The site never shows these notes. `personal.pronouns` sets the
+pronouns the assistant uses for you.
 
 ## Deploy
 

@@ -1,6 +1,6 @@
 // POST /api/chat. Written with the web-standard Request, Response, and fetch only, so the same
 // handler runs in Node (server/local.js) and, later, as a Cloudflare Worker.
-import { buildSystemPrompt } from "./knowledge.js";
+import { buildSystemPrompt, wrapVisitorText } from "./knowledge.js";
 import { ollamaChat } from "./providers/ollama.js";
 import { ProviderError } from "./providers/shared.js";
 
@@ -38,6 +38,24 @@ export function createRateLimiter({ max = 10, windowMs = 60_000, now = Date.now 
 }
 
 const defaultLimiter = createRateLimiter();
+
+// Rough token count: English is about 4 characters a token, while emoji and Chinese or
+// Japanese characters can be a token each. Errs on the high side.
+export function estimateTokens(text) {
+  let tokens = 0;
+  for (let i = 0; i < text.length; i++) tokens += text.charCodeAt(i) < 128 ? 0.25 : 1;
+  return Math.ceil(tokens);
+}
+
+// Drops the oldest messages until everything fits the model's window, so the model never
+// has to cut text itself (which could cut the rules). The latest question always stays.
+export function fitToWindow(history, { contextTokens, answerTokens }) {
+  const room = contextTokens - estimateTokens(systemPrompt) - answerTokens - 100; // 100: chat-format overhead
+  const kept = [...history];
+  const size = () => kept.reduce((sum, m) => sum + estimateTokens(m.content) + 8, 0);
+  while (kept.length > 1 && size() > room) kept.shift();
+  return kept;
+}
 
 export function validateMessages(body) {
   const messages = body?.messages;
@@ -106,9 +124,15 @@ export async function handleChat(request, env = {}, deps = {}) {
   const timeoutMs = Number(env.AI_TIMEOUT_MS) || 30_000;
   const stop = new AbortController();
   const signal = AbortSignal.any([stop.signal, request.signal, AbortSignal.timeout(timeoutMs)]);
+  const history = provider.contextTokens
+    ? fitToWindow(body.messages, { contextTokens: provider.contextTokens, answerTokens: Number(env.AI_MAX_TOKENS) || 512 })
+    : body.messages;
   const messages = [
     { role: "system", content: systemPrompt },
-    ...body.messages.map(({ role, content }) => ({ role, content: content.trim() })),
+    ...history.map(({ role, content }) => ({
+      role,
+      content: role === "user" ? wrapVisitorText(content.trim()) : content.trim(),
+    })),
   ];
   const answer = provider({ messages, env, signal, fetchImpl })[Symbol.asyncIterator]();
 

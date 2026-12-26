@@ -8,6 +8,7 @@ export const personal = {
   name: "Dy ann Razonado",
   shortName: "Dy ann", // used for the logo and the large footer wordmark
   role: "Full Stack Developer",
+  pronouns: "he/him/his", // the AI assistant uses these; leave "" and it says "they"
   location: "Las Piñas City, Philippines", // used in the footer
   email: "dyann.razonado.5@gmail.com", // PLACEHOLDER
   portrait: `${assetBase}profile-dark.webp`, // transparent cutout, sits on the hero card
@@ -154,6 +155,12 @@ export const projects = [
       },
     ],
     stack: ["React", "Node.js", "Express", "MySQL", "Socket.IO"],
+    // Extra facts for the AI assistant only. The site never shows them.
+    assistantNotes: [
+      "The team and my part: Gymhub was built by a team of three, me and 2 members. I mainly developed the architecture, the infrastructure, and the whole backend, plus deployment and testing. That covers API development, server-side logic, database integration using MySQL, and implementing system functionalities using Node.js and Express.js. I also contributed to the frontend using React and Tailwind CSS. My 2 members contributed to the UI development and testing. Their names are not listed.",
+      "The hardest problem: the hardest part for me was improving the user experience (UX) and handling the deployment stage. I had to make sure the system was user-friendly while ensuring that the frontend and backend were properly connected and communicating with each other. Debugging integration issues during deployment was also challenging.",
+      "Who uses it: Gymhub has three main user roles. Admin: manages gym operations, memberships, payments, trainers, and records. Trainer: monitors assigned members and their fitness progress. Member: manages memberships, books sessions, tracks attendance, and monitors body analysis.",
+    ],
     image: `${assetBase}work/gymhub.jpg`,
     imageAlt: "ASG Strength homepage with the headline “Transform Your Body, Transform Your Life”.",
     githubUrl: "", // the repo is private, so the link would 404 for visitors

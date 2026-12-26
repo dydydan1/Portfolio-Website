@@ -7,6 +7,8 @@ import { ProviderError, stripThinking } from "./shared.js";
 // reasons for 15 to 25 seconds first on a 4 GB GPU.
 export const DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M";
 
+const CONTEXT_TOKENS = 4096; // fits the fact sheet; larger would push more of the model off a 4 GB GPU
+
 export async function* ollamaChat({ messages, env, signal, fetchImpl = fetch }) {
   const baseUrl = (env.OLLAMA_URL || "http://localhost:11434").replace(/\/$/, "");
   const model = env.OLLAMA_MODEL || DEFAULT_MODEL;
@@ -27,8 +29,8 @@ export async function* ollamaChat({ messages, env, signal, fetchImpl = fetch }) 
         keep_alive: "30m", // keeps the model loaded between questions, so only the first one waits
         options: {
           temperature: 0.2,
-          num_predict: Number(env.AI_MAX_TOKENS) || 1024, // length cap; counts the hidden reasoning too
-          num_ctx: 4096, // fits the fact sheet; larger would push more of the model off a 4 GB GPU
+          num_predict: Number(env.AI_MAX_TOKENS) || 512, // answer length cap (a thinking model also spends it on hidden reasoning)
+          num_ctx: CONTEXT_TOKENS,
         },
       }),
     });
@@ -66,3 +68,6 @@ export async function* ollamaChat({ messages, env, signal, fetchImpl = fetch }) 
   const rest = strip.end();
   if (rest) yield rest;
 }
+
+// chat.js trims old messages so the prompt, history, and answer fit in this window.
+ollamaChat.contextTokens = CONTEXT_TOKENS;
