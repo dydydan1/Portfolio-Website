@@ -2,6 +2,7 @@
 // Listens on 127.0.0.1 only, so nobody else on the network can reach it.
 import http from "node:http";
 import { handleChat, LIMITS } from "./chat.js";
+import { DEFAULT_MODEL } from "./providers/ollama.js";
 
 const port = Number(process.env.PORT) || 8787;
 
@@ -43,5 +44,5 @@ http
     res.end();
   })
   .listen(port, "127.0.0.1", () => {
-    console.log(`AI backend on http://localhost:${port}/api/chat (model: ${process.env.OLLAMA_MODEL || "qwen3:4b"})`);
+    console.log(`AI backend on http://localhost:${port}/api/chat (model: ${process.env.OLLAMA_MODEL || DEFAULT_MODEL})`);
   });

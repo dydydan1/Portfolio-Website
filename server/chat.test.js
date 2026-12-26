@@ -140,7 +140,13 @@ test("a slow provider times out with 504", async () => {
   console.error = () => {};
   try {
     const slow = async function* ({ signal }) {
-      await new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)));
+      // AbortSignal.timeout does not keep Node running; this timer does until the abort comes.
+      const keepAlive = setInterval(() => {}, 1000);
+      try {
+        await new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)));
+      } finally {
+        clearInterval(keepAlive);
+      }
     };
     const response = await handleChat(ask(question), { AI_TIMEOUT_MS: "50" }, { rateLimit: noLimit, provider: slow });
     assert.equal(response.status, 504);
@@ -188,7 +194,7 @@ test("the Ollama adapter streams only the answer, never the reasoning", async ()
   }
   assert.equal(pieces.join(""), "Hello there.");
   assert.equal(sent.url, "http://localhost:11434/api/chat");
-  assert.equal(sent.body.model, "qwen3:4b");
+  assert.equal(sent.body.model, "qwen3:4b-instruct-2507-q4_K_M");
   assert.equal(sent.body.messages.at(-1).content, "Hi");
   assert.equal("think" in sent.body, false);
   assert.equal(sent.body.options.num_ctx, 4096);

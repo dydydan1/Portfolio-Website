@@ -3,9 +3,13 @@
 // and throws a ProviderError when the provider cannot answer.
 import { ProviderError, stripThinking } from "./shared.js";
 
+// The non-thinking Qwen3 4B: it answers at once, where the thinking version ("qwen3:4b")
+// reasons for 15 to 25 seconds first on a 4 GB GPU.
+export const DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M";
+
 export async function* ollamaChat({ messages, env, signal, fetchImpl = fetch }) {
   const baseUrl = (env.OLLAMA_URL || "http://localhost:11434").replace(/\/$/, "");
-  const model = env.OLLAMA_MODEL || "qwen3:4b";
+  const model = env.OLLAMA_MODEL || DEFAULT_MODEL;
 
   let response;
   try {
@@ -17,7 +21,7 @@ export async function* ollamaChat({ messages, env, signal, fetchImpl = fetch }) 
         model,
         messages,
         stream: true,
-        // No "think" field: thinking models (like qwen3:4b, which always reasons first) then send
+        // No "think" field: thinking models (like qwen3:4b, the thinking version) then send
         // their reasoning in message.thinking, kept apart from the answer. "think: false" made
         // qwen3:4b mix its reasoning into the answer instead.
         keep_alive: "30m", // keeps the model loaded between questions, so only the first one waits
