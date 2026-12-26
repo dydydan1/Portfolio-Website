@@ -1,11 +1,12 @@
 // POST /api/chat. Written with the web-standard Request, Response, and fetch only, so the same
-// handler runs in Node (server/local.js) and, later, as a Cloudflare Worker.
+// handler runs in Node (server/local.js) and as a Cloudflare Worker (server/worker.js).
 import { buildSystemPrompt, wrapVisitorText } from "./knowledge.js";
 import { ollamaChat } from "./providers/ollama.js";
+import { workersAiChat } from "./providers/workers-ai.js";
 import { ProviderError } from "./providers/shared.js";
 import { LIMITS } from "./limits.js";
 
-const providers = { ollama: ollamaChat };
+const providers = { ollama: ollamaChat, "workers-ai": workersAiChat };
 
 export { LIMITS };
 
@@ -14,7 +15,7 @@ const DEFAULT_ORIGINS = "https://dydydan1.github.io,http://localhost:5173,http:/
 const systemPrompt = buildSystemPrompt(); // built once at start-up, not per request
 
 // shortcut: memory only, so it resets on restart and each server copy counts on its own.
-// Fine for one local server; online, put the host's own rate limiter in front (Stage 5).
+// Fine for one local server; online, server/worker.js puts Cloudflare's rate limiter in front.
 export function createRateLimiter({ max = 10, windowMs = 60_000, now = Date.now } = {}) {
   const hits = new Map();
   return (key) => {
@@ -111,7 +112,7 @@ export async function handleChat(request, env = {}, deps = {}) {
 
   // cf-connecting-ip is set by Cloudflare; x-client-ip is set by server/local.js from the socket.
   const visitor = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-client-ip") ?? "unknown";
-  const wait = rateLimit(visitor);
+  const wait = await rateLimit(visitor); // seconds to wait, 0 when allowed
   if (wait) return json(429, `Too many questions. Please wait ${wait} seconds.`, { "retry-after": String(wait) });
 
   if (!provider) return json(500, "The assistant is not set up correctly.");

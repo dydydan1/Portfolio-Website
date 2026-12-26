@@ -11,7 +11,7 @@ for (const question of questions) {
   let problem = "";
   const response = await fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json", origin: "http://localhost:5173" },
+    headers: { "content-type": "application/json", origin: process.env.CHAT_ORIGIN || "http://localhost:5173" },
     body: JSON.stringify({ messages: [{ role: "user", content: question }] }),
   });
   if (!response.headers.get("content-type")?.startsWith("text/event-stream")) {

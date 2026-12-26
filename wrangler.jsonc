@@ -1,0 +1,20 @@
+// Cloudflare Worker for the AI assistant. No secrets here: Workers AI uses the AI binding,
+// so there is no API key. Deploy steps are in the README ("Put the assistant online").
+{
+  "name": "portfolio-chat",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  // 10 questions per visitor per minute. Counts are per Cloudflare location and approximate.
+  "ratelimits": [
+    { "name": "CHAT_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "vars": {
+    "AI_PROVIDER": "workers-ai",
+    "AI_MODEL": "@cf/qwen/qwen3.8-27b",
+    "ALLOWED_ORIGINS": "https://dydydan1.github.io",
+    "AI_TIMEOUT_MS": "30000",
+    "AI_MAX_TOKENS": "512"
+  }
+}

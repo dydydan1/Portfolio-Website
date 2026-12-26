@@ -69,7 +69,7 @@ async function ask(question) {
   messages.push({ role: "user", content: question.q });
   const response = await fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json", origin: "http://localhost:5173" },
+    headers: { "content-type": "application/json", origin: process.env.CHAT_ORIGIN || "http://localhost:5173" },
     body: JSON.stringify({ messages }),
   });
   if (!response.headers.get("content-type")?.startsWith("text/event-stream")) {
