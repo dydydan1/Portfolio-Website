@@ -187,6 +187,18 @@ export const projects = [
     liveUrl: "https://crumbcoded.onrender.com/login",
   },
   {
+    id: "kapitbisigph",
+    title: "KapitBisigPH",
+    category: "Community project",
+    description:
+      "A help board for neighborhoods in the Philippines. People post what they need, like food, rides, or a hand with errands, and neighbors reply with offers. Each community is invite-only and run by a coordinator, so help stays close to home.",
+    stack: ["React", "TypeScript", "Node.js", "Express", "MySQL"],
+    image: `${assetBase}work/kapitbisigph.jpg`,
+    imageAlt: "Kapit-Bisig PH home page with the headline “Neighbors helping neighbors, kapit-bisig.” and the four steps of how it works.",
+    githubUrl: "https://github.com/dydydan1/KapitBisigPH",
+    liveUrl: "", // live demo coming soon
+  },
+  {
     id: "tasksy",
     title: "Tasksy",
     category: "Web app",
