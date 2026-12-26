@@ -166,7 +166,7 @@ export const projects = [
     title: "CTRL BREW",
     category: "Business system",
     description:
-      "An ordering and rewards web app for a coffee shop. Customers order online and earn points, while the owner manages the menu, order queue, and sales from one dashboard.",
+      "A simple ordering and rewards web app for a coffee shop. Customers order online and earn points, while the owner manages the menu, the order queue, and sales from one dashboard.",
     stack: ["JavaScript", "Node.js", "Express", "MySQL"],
     image: `${assetBase}work/ctrl-brew.jpg`,
     imageAlt: "CTRL BREW order page showing an order ready for pickup, with GCash and Maya payment buttons.",
