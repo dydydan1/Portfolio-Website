@@ -3,15 +3,11 @@
 import { buildSystemPrompt, wrapVisitorText } from "./knowledge.js";
 import { ollamaChat } from "./providers/ollama.js";
 import { ProviderError } from "./providers/shared.js";
+import { LIMITS } from "./limits.js";
 
 const providers = { ollama: ollamaChat };
 
-export const LIMITS = {
-  bodyBytes: 10 * 1024,
-  messages: 6,
-  userChars: 500,
-  assistantChars: 1000,
-};
+export { LIMITS };
 
 const DEFAULT_ORIGINS = "https://dydydan1.github.io,http://localhost:5173,http://localhost:4173";
 

@@ -51,8 +51,13 @@ It runs on your PC with [Ollama](https://ollama.com) and is not on the live site
 4. Check its accuracy: `node scripts/check-ai.mjs` asks about 30 questions and prints pass or fail
    with every answer. Read the answers too: word checks cannot catch every made-up detail.
 
+To see the chat window on the site, create `.env.local` with
+`VITE_CHAT_API_URL=http://localhost:8787/api/chat`, then run `npm run dev:ai` and `npm run dev`.
+Without `VITE_CHAT_API_URL` the chat button is not built into the site at all, so the live
+site stays as it is until a hosted backend exists.
+
 To change the model, port, or limits, copy `.env.example` to `.env` and edit it. Run the
-backend tests with `npm test`.
+tests with `npm test`.
 
 To give the assistant more to say about a project, add `assistantNotes` to it in
 `src/data.js`, for example `assistantNotes: ["I led the database design."]`. Only write

@@ -4,6 +4,7 @@ import useReveal from "./useReveal.js";
 import Navbar from "./components/Navbar.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
 import Footer from "./components/Footer.jsx";
+import ChatAssistant from "./components/ChatAssistant.jsx";
 
 const home = import.meta.env.BASE_URL;
 const ALL = "All";
@@ -83,6 +84,7 @@ export default function ProjectsPage() {
         )}
       </main>
       <Footer home={home} />
+      {import.meta.env.VITE_CHAT_API_URL && <ChatAssistant />}
     </>
   );
 }

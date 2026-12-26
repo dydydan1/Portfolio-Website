@@ -232,6 +232,19 @@ export const projects = [
   },
 ];
 
+// The AI assistant's chat window (shown only when VITE_CHAT_API_URL is set).
+export const assistant = {
+  welcome:
+    "Hi! I'm your AI portfolio assistant. Feel free to ask me about my projects, technical skills, and development experience.",
+  suggestions: [
+    "Tell me about yourself.",
+    "Show me your featured projects.",
+    "What technologies do you use?",
+    "Explain your GymHub project.",
+    "How can I contact you?",
+  ],
+};
+
 // Set a url to "" to hide that link.
 export const socials = [
   { label: "GitHub", url: "https://github.com/dydydan1" },

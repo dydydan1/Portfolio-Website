@@ -54,6 +54,31 @@ export function Close({ size = 20 }) {
   );
 }
 
+export function Chat({ size = 22 }) {
+  return (
+    <Svg size={size}>
+      <path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h.5A1.5 1.5 0 0 1 3 9.5z" {...stroke} strokeWidth="1.4" />
+      <path d="M6 7h.01M8 7h.01M10 7h.01" {...stroke} strokeWidth="1.8" />
+    </Svg>
+  );
+}
+
+export function Send({ size = 18 }) {
+  return (
+    <Svg size={size}>
+      <path d="M8 13V3.5M4 7.5l4-4 4 4" {...stroke} />
+    </Svg>
+  );
+}
+
+export function Stop({ size = 16 }) {
+  return (
+    <Svg size={size}>
+      <rect x="4.5" y="4.5" width="7" height="7" rx="1.2" fill="currentColor" />
+    </Svg>
+  );
+}
+
 export function Mail({ size = 18 }) {
   return (
     <Svg size={size}>

@@ -41,7 +41,7 @@ export function buildFactSheet(data = portfolio) {
   add(`Projects (${projects.length} in total):`);
   projects.forEach((project) => {
     add();
-    add(`Project: ${project.title}${project.featured ? " (featured, main project)" : ""}`);
+    add(`Project: ${project.title}${project.featured ? " (featured, main project)" : project.pinned ? " (featured on the home page)" : ""}`);
     add(`Category: ${project.category}`);
     add(`Description: ${project.description}`);
     (project.points ?? []).forEach((point) => add(`${point.label}: ${point.text}`));

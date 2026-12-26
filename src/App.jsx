@@ -8,6 +8,7 @@ import SkillsSection from "./components/SkillsSection.jsx";
 import ProjectsSection from "./components/ProjectsSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import Footer from "./components/Footer.jsx";
+import ChatAssistant from "./components/ChatAssistant.jsx";
 
 function useScrollSpy() {
   const [active, setActive] = useState("home");
@@ -61,6 +62,7 @@ export default function App() {
         <ContactSection />
       </main>
       <Footer />
+      {import.meta.env.VITE_CHAT_API_URL && <ChatAssistant />}
     </>
   );
 }
