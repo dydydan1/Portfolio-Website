@@ -29,7 +29,14 @@ export const hero = {
   intro:
     "I'm a fourth-year IT student building modern, user-focused web applications with React, Node.js, and MySQL.",
   stats: [
-    { value: "5", suffix: "", label: "Projects completed" },
+    {
+      // counts the entries in projects below
+      get value() {
+        return projects.length;
+      },
+      suffix: "",
+      label: "Projects completed",
+    },
     {
       // counts the skills listed in skillGroups below
       get value() {
@@ -122,11 +129,14 @@ export const skillGroups = [
 
 // Leave githubUrl or liveUrl as "" to hide that link, and stack as [] to hide the tags.
 // The one project with `featured: true` gets the large card with its video and `points`.
+// The home page shows the featured project plus those with `pinned: true`. Every project
+// appears in the album at /projects/, and each `category` becomes a filter there.
 export const projects = [
   {
     id: "gymhub",
     featured: true,
     title: "Gymhub",
+    category: "Business system",
     description: "A gym management system with memberships, trainer schedules, and payments in one admin.",
     points: [
       {
@@ -152,7 +162,9 @@ export const projects = [
   },
   {
     id: "ctrl-brew",
+    pinned: true,
     title: "CTRL BREW",
+    category: "Business system",
     description:
       "An ordering and rewards web app for a coffee shop. Customers order online and earn points, while the owner manages the menu, order queue, and sales from one dashboard.",
     stack: ["JavaScript", "Node.js", "Express", "MySQL"],
@@ -163,7 +175,9 @@ export const projects = [
   },
   {
     id: "crumbcoded",
+    pinned: true,
     title: "CrumbCoded",
+    category: "Web app",
     description:
       "Buyers attach a personal note to an order. The shop prints it as a QR code on the box, and whoever opens the cake scans it to read the message.",
     stack: ["React", "Node.js", "Express", "MySQL"],
@@ -175,6 +189,7 @@ export const projects = [
   {
     id: "tasksy",
     title: "Tasksy",
+    category: "Web app",
     description:
       "A to-do list with accounts, so tasks survive a refresh. Create, edit, tick off, and clear them from one screen, with a database holding the list.",
     stack: ["React", "Node.js", "Express", "MongoDB"],
@@ -186,6 +201,7 @@ export const projects = [
   {
     id: "tabina-spring-resort",
     title: "Tabina Spring Resort",
+    category: "Website",
     description:
       "A personal project built for our family-owned resort, Tabina Spring Resort, to showcase its beautiful surroundings, facilities, cottages, and story through a modern and welcoming website.",
     stack: ["React", "TypeScript", "Vite"],

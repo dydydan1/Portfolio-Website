@@ -1,13 +1,13 @@
 import { navItems, personal, socials } from "../data.js";
 import Logo from "./Logo.jsx";
 
-export default function Footer() {
+export default function Footer({ home = "" }) {
   return (
     <footer className="footer">
       <div className="footer__card">
         <div className="footer__top">
           <div className="footer__brand">
-            <Logo />
+            <Logo home={home} />
             <p>{personal.footerBlurb}</p>
           </div>
 
@@ -16,7 +16,7 @@ export default function Footer() {
             <ul>
               {navItems.map((item) => (
                 <li key={item.id}>
-                  <a href={`#${item.id}`}>{item.label}</a>
+                  <a href={`${home}#${item.id}`}>{item.label}</a>
                 </li>
               ))}
             </ul>

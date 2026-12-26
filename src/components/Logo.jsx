@@ -1,8 +1,8 @@
 import { personal } from "../data.js";
 
-export default function Logo({ className = "logo" }) {
+export default function Logo({ className = "logo", home = "" }) {
   return (
-    <a className={className} href="#home" aria-label={`${personal.name}, back to top`}>
+    <a className={className} href={`${home}#home`} aria-label={`${personal.name}, back to top`}>
       <span className="logo__mark" aria-hidden="true">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
           <path
