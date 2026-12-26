@@ -2,7 +2,7 @@ import { ArrowUpRight } from "./Icons.jsx";
 import ProjectLinks, { ignorePlaceholder } from "./ProjectLinks.jsx";
 
 export default function ProjectCard({ project, delay = 0 }) {
-  const { title, category, description, stack, image, imageAlt, githubUrl, liveUrl } = project;
+  const { title, description, stack, image, imageAlt, githubUrl, liveUrl } = project;
   const mainUrl = liveUrl || githubUrl;
 
   return (
@@ -20,7 +20,6 @@ export default function ProjectCard({ project, delay = 0 }) {
       </a>
 
       <div className="project__body">
-        {category && <p className="project__category">{category}</p>}
         <div className="project__head">
           <h3>{title}</h3>
           {mainUrl && (

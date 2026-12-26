@@ -2,11 +2,9 @@ import { projects } from "../data.js";
 import SectionHeading from "./SectionHeading.jsx";
 import FeaturedProject from "./FeaturedProject.jsx";
 import ProjectCard from "./ProjectCard.jsx";
-import { ArrowUpRight } from "./Icons.jsx";
 
 const featured = projects.find((project) => project.featured);
-// Only pinned projects show here; every project is in the album at /projects/.
-const pinned = projects.filter((project) => project.pinned && project !== featured);
+const others = projects.filter((project) => project !== featured);
 
 export default function ProjectsSection() {
   return (
@@ -21,16 +19,9 @@ export default function ProjectsSection() {
       {featured && <FeaturedProject project={featured} />}
 
       <div className="projects__grid">
-        {pinned.map((project, i) => (
+        {others.map((project, i) => (
           <ProjectCard key={project.id} project={project} delay={(i % 2) * 80} />
         ))}
-      </div>
-
-      <div className="projects__more" data-reveal>
-        <a className="btn btn--light" href={`${import.meta.env.BASE_URL}projects/`}>
-          View all {projects.length} projects
-          <ArrowUpRight size={16} />
-        </a>
       </div>
     </section>
   );

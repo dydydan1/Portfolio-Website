@@ -3,7 +3,7 @@ import { navItems } from "../data.js";
 import Logo from "./Logo.jsx";
 import { ArrowUpRight, Close, Menu } from "./Icons.jsx";
 
-export default function Navbar({ active, home = "" }) {
+export default function Navbar({ active }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -26,13 +26,13 @@ export default function Navbar({ active, home = "" }) {
   return (
     <header className={`nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
       <div className="nav__bar">
-        <Logo home={home} />
+        <Logo />
 
         <nav className="nav__links" aria-label="Primary">
           {navItems.map((item) => (
             <a
               key={item.id}
-              href={`${home}#${item.id}`}
+              href={`#${item.id}`}
               aria-current={active === item.id ? "true" : undefined}
             >
               {item.label}
@@ -40,7 +40,7 @@ export default function Navbar({ active, home = "" }) {
           ))}
         </nav>
 
-        <a className="btn btn--dark btn--sm nav__cta" href={`${home}#contact`}>
+        <a className="btn btn--dark btn--sm nav__cta" href="#contact">
           Let's Talk
           <ArrowUpRight size={14} />
         </a>
@@ -62,7 +62,7 @@ export default function Navbar({ active, home = "" }) {
           {navItems.map((item) => (
             <a
               key={item.id}
-              href={`${home}#${item.id}`}
+              href={`#${item.id}`}
               aria-current={active === item.id ? "true" : undefined}
               onClick={closeMenu}
             >
@@ -70,7 +70,7 @@ export default function Navbar({ active, home = "" }) {
             </a>
           ))}
         </nav>
-        <a className="btn btn--dark" href={`${home}#contact`} onClick={closeMenu}>
+        <a className="btn btn--dark" href="#contact" onClick={closeMenu}>
           Let's Talk
           <ArrowUpRight size={14} />
         </a>
