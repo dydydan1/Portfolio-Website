@@ -1,7 +1,8 @@
 // All personal content lives here. Every value in [brackets] or marked
 // PLACEHOLDER is meant to be replaced with your own details.
 
-const assetBase = import.meta.env.BASE_URL;
+// The AI backend imports this file outside Vite, where import.meta.env does not exist.
+const assetBase = import.meta.env?.BASE_URL ?? "/";
 
 export const personal = {
   name: "Dy ann Razonado",

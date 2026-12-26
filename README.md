@@ -40,6 +40,22 @@ Add one entry to `projects` in `src/data.js`, with its picture in `public/work/`
 
 The form sends messages to my email through [Web3Forms](https://web3forms.com/), so the site needs no backend.
 
+## AI assistant (in progress)
+
+A small backend in `server/` answers questions about you from the facts in `src/data.js`.
+It runs on your PC with [Ollama](https://ollama.com) and is not on the live site yet.
+
+1. Start Ollama and make sure the model is installed: `ollama pull qwen3:4b`.
+2. Run `npm run dev:ai`. The backend listens on http://localhost:8787/api/chat, on this PC only.
+3. Ask it something: `node scripts/ask-ai.mjs "Tell me about yourself."`
+
+To change the model, port, or limits, copy `.env.example` to `.env` and edit it. Run the
+backend tests with `npm test`.
+
+To give the assistant more to say about a project, add `assistantNotes` to it in
+`src/data.js`, for example `assistantNotes: ["I led the database design."]`. Only write
+facts: the assistant repeats them to visitors.
+
 ## Deploy
 
 Every push to `main` builds the site and publishes it to GitHub Pages.

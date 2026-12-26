@@ -11,3 +11,6 @@ dist-ssr
 .impeccable/review/
 .impeccable/build/
 .impeccable/config.local.json
+
+# AI backend settings (may hold keys later)
+.env

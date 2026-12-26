@@ -1,0 +1,64 @@
+// Ollama adapter. Every provider has the same shape:
+//   chat({ messages, env, signal, fetchImpl }) -> async iterable of text pieces
+// and throws a ProviderError when the provider cannot answer.
+import { ProviderError, stripThinking } from "./shared.js";
+
+export async function* ollamaChat({ messages, env, signal, fetchImpl = fetch }) {
+  const baseUrl = (env.OLLAMA_URL || "http://localhost:11434").replace(/\/$/, "");
+  const model = env.OLLAMA_MODEL || "qwen3:4b";
+
+  let response;
+  try {
+    response = await fetchImpl(`${baseUrl}/api/chat`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      signal,
+      body: JSON.stringify({
+        model,
+        messages,
+        stream: true,
+        // No "think" field: thinking models (like qwen3:4b, which always reasons first) then send
+        // their reasoning in message.thinking, kept apart from the answer. "think: false" made
+        // qwen3:4b mix its reasoning into the answer instead.
+        keep_alive: "30m", // keeps the model loaded between questions, so only the first one waits
+        options: {
+          temperature: 0.2,
+          num_predict: Number(env.AI_MAX_TOKENS) || 1024, // length cap; counts the hidden reasoning too
+          num_ctx: 4096, // fits the fact sheet; larger would push more of the model off a 4 GB GPU
+        },
+      }),
+    });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw new ProviderError(
+      "unavailable",
+      `Ollama is not reachable at ${baseUrl} (${error.cause?.code ?? error.message})`,
+      "Local AI is not running. Start Ollama, then try again."
+    );
+  }
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    const kind = response.status === 404 ? "failed" : "unavailable";
+    throw new ProviderError(kind, `Ollama answered ${response.status}: ${detail.slice(0, 200)}`);
+  }
+
+  const strip = stripThinking();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for await (const chunk of response.body) {
+    buffer += decoder.decode(chunk, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop();
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const data = JSON.parse(line);
+      if (data.error) throw new ProviderError("failed", `Ollama error: ${data.error}`);
+      // message.thinking is the model's reasoning; only message.content is the answer.
+      const text = strip.push(data.message?.content ?? "");
+      if (text) yield text;
+    }
+  }
+  const rest = strip.end();
+  if (rest) yield rest;
+}
